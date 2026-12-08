@@ -620,5 +620,26 @@ addEventListener('pointercancel',()=>{lx=ly=null;});
   elegir(0);
 }
 </script>
+<div id="puntero"></div>
+<style>
+@media (hover:hover) and (pointer:fine){html,html *{cursor:none!important}}
+#puntero{position:fixed;left:0;top:0;width:10px;height:10px;background:#ed451f;pointer-events:none;z-index:9999;display:none}
+</style>
+<script>
+// el mouse es un pixel rojo, un poco mas grande que los pixeles del fondo, que salta de cuadro en cuadro
+(()=>{
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const p=document.getElementById('puntero'),px=document.getElementById('px');
+  let x=-99,y=-99;
+  const poner=()=>{
+    const t=+px.value,lado=Math.round(t*1.5);
+    p.style.width=p.style.height=lado+'px';
+    p.style.transform=`translate(${Math.floor(x/t)*t+t/2-lado/2}px,${Math.floor(y/t)*t+t/2-lado/2}px)`;
+  };
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;p.style.display='block';poner()},{passive:true});
+  document.addEventListener('mouseleave',()=>p.style.display='none');
+  px.addEventListener('input',poner);
+})();
+</script>
 </body>
 </html>
