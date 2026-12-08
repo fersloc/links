@@ -92,7 +92,7 @@ button{font:inherit;background:var(--tinta);color:var(--papel);border:0;padding:
 <label>tono <input id="tono" type="range" min="0" max="95" value="0"></label>
 <label>radio <input id="rad" type="range" min="60" max="400" value="128"></label>
 <label>fuerza <input id="fz" type="range" min="0" max="100" value="10"></label>
-<label>parpadeo <input id="gl" type="range" min="2" max="18" step="2" value="10"></label>
+<label>parpadeo <input id="gl" type="range" min="-2" max="18" step="2" value="2"></label>
 <button type="button" id="nuevo">otro dibujo</button>
 <button type="button" id="modo">modo oscuro</button>
 </form>
@@ -344,7 +344,7 @@ void main(){
     dibujar();gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,d);
   }
   // recuerda los controles que se dejaron, en este navegador
-  const clave=i=>(i.id==='px'?'v4e-':i.id==='gl'?'p4-':i.id==='rad'?'v4c-':'v4-')+i.id; // pixel nuevo: no arrastra el valor guardado
+  const clave=i=>(i.id==='px'?'v4e-':i.id==='gl'?'p5-':i.id==='rad'?'v4c-':'v4-')+i.id; // pixel nuevo: no arrastra el valor guardado
   for(const i of document.querySelectorAll('form input[type=range]')){
     try{const v=localStorage.getItem(clave(i));if(v!==null)i.value=v}catch(e){}
     i.addEventListener('input',()=>{try{localStorage.setItem(clave(i),i.value)}catch(e){}});
@@ -380,7 +380,7 @@ void main(){
     gl.uniform2f(U.res,d.width,d.height);gl.uniform2f(U.m,mx,my);gl.uniform2f(U.vel,vx*3,vy*3);
     gl.uniform1f(U.time,quieto?0:((ms||0)/1000)%3600);gl.uniform1f(U.dpr,dpr);
     gl.uniform1f(U.px,+$('px').value);gl.uniform1f(U.rad,+$('rad').value);
-    gl.uniform1f(U.fz,$('fz').value/100);gl.uniform1f(U.gli,quieto?0:$('gl').value/100); // fijo, como el publicado
+    gl.uniform1f(U.fz,$('fz').value/100);const vg=+$('gl').value;gl.uniform1f(U.gli,quieto?0:vg>=2?vg/100:vg===0?.01:.005); // los dos primeros niveles: menos puntitos que el 2 // fijo, como el publicado
     gl.uniform1f(U.on,on);gl.uniform1f(U.tono,$('tono').value/100);
     gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(loop);
   })();
